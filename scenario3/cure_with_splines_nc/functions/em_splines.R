@@ -58,7 +58,7 @@ em_splines <- function(t_obs, deltas, X, lam0, beta0, xies_start, gammas_start, 
     w <- c(z,1-z)
     tryCatch(
       {
-        assign("gam_fit", gam(y ~ sex + s(age) + s(period) + s(log_tms) + socio_low + socio_mid + socio_high +
+        assign("gam_fit", gam(y ~ sex + s(age) + s(period) + s(log_tms) + socio_mid + socio_high +
                               ti(age,period) + ti(age,log_tms) + ti(period,log_tms), 
                               family = binomial(), 
                               data=X_gam, weights = w) , env=env)
